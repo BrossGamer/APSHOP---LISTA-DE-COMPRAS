@@ -5,9 +5,17 @@
 ![Exportação](https://img.shields.io/badge/Exporta-Excel%20(XLSX)-green)
 ![Modo Escuro](https://img.shields.io/badge/Tema-Modo%20Escuro%20%26%20Claro-black)
 
+## 🌐 Demonstração (Uso Online)
+
+Você pode testar a aplicação **APSHOP** imediatamente sem precisar baixar ou instalar nada.
+
+🔗 **Acesse o Projeto Aqui:** [https://brossgamer.github.io/APSHOP---LISTA-DE-COMPRAS/](https://brossgamer.github.io/APSHOP---LISTA-DE-COMPRAS/)
+
+---
+
 ## 🌟 Visão Geral
 
-O APSHOP é um aplicativo web leve e moderno, focado em dispositivos móveis (`mobile-first`), projetado para ajudar você a organizar suas listas de compras, acompanhar o custo total e exportar dados para análise.
+O **APSHOP** é um aplicativo web leve e moderno, focado em dispositivos móveis (`mobile-first`), projetado para ajudar você a organizar suas listas de compras, acompanhar o custo total e exportar dados para análise.
 
 Construído puramente com HTML, Tailwind CSS e JavaScript, o APSHOP armazena sua lista localmente no navegador, garantindo que suas informações estejam seguras e disponíveis a qualquer momento.
 
@@ -28,7 +36,6 @@ Construído puramente com HTML, Tailwind CSS e JavaScript, o APSHOP armazena sua
 * **Feather Icons:** Conjunto de ícones vetoriais simples e elegantes.
 * **SheetJS (`xlsx.js`):** Biblioteca para manipulação e exportação de dados para o formato Excel.
 
-
 ---
 
-> 📝 **Nota:** Para um bom funcionamento, mantenha os arquivos `index.html`, `script.js` e `style.css` no mesmo diretório.
+> 📝 **Nota:** Para um bom funcionamento, mantenha os arquivos `index.html`, `script.js` e `style.css` no mesmo diretório caso opte por rodar localmente.
