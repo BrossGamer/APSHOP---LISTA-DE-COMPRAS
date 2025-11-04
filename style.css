@@ -1,0 +1,37 @@
+/* style.css */
+
+/* Importação de uma fonte moderna para melhor legibilidade */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Garante que os inputs no mobile tenham um tamanho mínimo de toque */
+input[type="text"], input[type="number"], button {
+    min-height: 48px; 
+}
+
+/* Efeito sutil ao passar o mouse ou tocar no botão de exclusão */
+.delete-btn, .edit-btn {
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.delete-btn:hover, .edit-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Estilo para itens marcados como comprados */
+.completed-item {
+    text-decoration: line-through;
+    color: #9CA3AF; /* Gray-400 */
+    opacity: 0.7;
+    background-color: #F3F4F6; /* Gray-100 */
+    border-left: 4px solid #10B981; /* Marcação verde */
+}
+
+
+.dark .completed-item {
+    background-color: #4B5563; /* Cor mais escura para o item concluído no dark mode */
+    color: #6B7280; /* Texto mais escuro */
+}

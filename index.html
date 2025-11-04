@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APSHOP - Lista de Compras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        // Configuração do Tailwind CSS
+        tailwind.config = {
+            // Habilita o modo escuro por classe (essencial para o toggle manual)
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        // Cores Light Mode
+                        'primary-app': '#4F46E5', 
+                        'secondary-app': '#10B981', 
+                        'background-light': '#F9FAFB', 
+                        'card-bg': '#FFFFFF',
+                        // Cores Dark Mode
+                        'dark-bg': '#1F2937',     // Fundo
+                        'dark-card': '#374151',   // Cards
+                        'dark-text': '#F9FAFB',   // Texto principal
+                        'dark-border': '#4B5563', // Borda
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        // Verifica a preferência salva ou a preferência do sistema
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+</head>
+<body class="bg-background-light min-h-screen transition-colors duration-300 dark:bg-dark-bg">
+    <div class="container mx-auto px-4 py-6 max-w-sm md:max-w-md">
+        
+        <header class="mb-6 bg-card-bg p-4 rounded-xl shadow-custom dark:bg-dark-card transition-colors duration-300">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-extrabold text-primary-app flex items-center dark:text-indigo-400">
+                    <i data-feather="shopping-cart" class="mr-3 w-7 h-7"></i> APSHOP
+                </h1>
+                
+                <button id="themeToggle" class="p-2 rounded-full text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition duration-200">
+                    <i id="themeIcon" data-feather="moon" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <p class="text-gray-500 mt-1 text-sm dark:text-gray-400">Organize suas compras de forma inteligente</p>
+        </header>
+
+        <main>
+            
+            <div class="bg-card-bg rounded-xl shadow-custom p-5 mb-6 border-t-4 border-primary-app dark:bg-dark-card dark:border-indigo-400 transition-colors duration-300">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 dark:text-dark-text">🛒 Adicionar Novo Item</h2>
+                <form id="itemForm" class="space-y-4">
+                    <div>
+                        <label for="itemName" class="block text-sm font-medium text-gray-600 mb-1 dark:text-gray-400">Nome do Item</label>
+                        <input type="text" id="itemName" required placeholder="Ex: Arroz, Leite, Pão..." 
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-app focus:border-primary-app dark:bg-gray-700 dark:border-dark-border dark:text-dark-text">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="itemQuantity" class="block text-sm font-medium text-gray-600 mb-1 dark:text-gray-400">Quantidade</label>
+                            <input type="number" id="itemQuantity" min="1" value="1" 
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-app focus:border-primary-app text-center dark:bg-gray-700 dark:border-dark-border dark:text-dark-text">
+                        </div>
+                        <div>
+                            <label for="itemPrice" class="block text-sm font-medium text-gray-600 mb-1 dark:text-gray-400">Preço Estimado (R$)</label>
+                            <input type="number" id="itemPrice" min="0" step="0.01" placeholder="0.00" 
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-app focus:border-primary-app text-right dark:bg-gray-700 dark:border-dark-border dark:text-dark-text">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary-app hover:bg-indigo-600 text-white font-semibold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition duration-300 ease-in-out flex items-center justify-center mt-6 dark:bg-indigo-500 dark:hover:bg-indigo-700">
+                        <i data-feather="plus-circle" class="mr-2 w-5 h-5"></i> Adicionar à Lista
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-card-bg rounded-xl shadow-custom p-5 mb-6 dark:bg-dark-card transition-colors duration-300">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-center mb-4 pb-3 border-b border-gray-100 dark:border-dark-border">
+                    <h2 class="text-xl font-bold text-gray-800 mb-2 sm:mb-0 dark:text-dark-text">📋 Sua Lista de Compras</h2>
+                    <div id="totalContainer" class="text-xl font-extrabold text-secondary-app bg-green-50 px-3 py-1 rounded-full dark:bg-green-800 dark:text-green-300">
+                        Total: <span id="totalAmount">R$ 0.00</span>
+                    </div>
+                </div>
+
+                <ul id="itemList" class="space-y-3">
+                    <li id="emptyListMessage" class="text-center text-gray-400 py-6 text-base italic dark:text-gray-500">
+                        <i data-feather="check-square" class="w-5 h-5 mx-auto mb-2 text-gray-400"></i>
+                        Comece adicionando itens acima!
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex space-x-3 mt-6">
+                <button id="saveListBtn" class="flex-1 bg-secondary-app hover:bg-green-600 text-white font-medium py-3 px-4 rounded-xl transition duration-200 shadow-md flex items-center justify-center text-sm dark:bg-green-600 dark:hover:bg-green-700">
+                    <i data-feather="file-text" class="mr-2 w-4 h-4"></i> Exportar (Excel)
+                </button>
+                <button id="clearListBtn" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-medium py-3 px-4 rounded-xl transition duration-200 shadow-md flex items-center justify-center text-sm dark:bg-red-600 dark:hover:bg-red-700">
+                    <i data-feather="trash-2" class="mr-2 w-4 h-4"></i> Limpar Tudo
+                </button>
+            </div>
+        </main>
+        
+        <footer class="mt-8 text-center text-xs text-gray-400 dark:text-gray-500">
+            <p>Desenvolvido por 
+                <a href="https://github.com/BrossGamer" target="_blank" class="text-gray-500 hover:text-primary-app transition duration-150 flex items-center justify-center dark:text-gray-400 dark:hover:text-indigo-400">
+                    <i data-feather="github" class="w-3 h-3 mr-1"></i> BrossGamer
+                </a>
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        feather.replace();
+    </script>
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script> 
+    <script src="script.js"></script>
+</body>
+</html>
